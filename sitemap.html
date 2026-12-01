@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cassel Salpeter &amp; Co. — Visual Sitemap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Instrument+Serif:ital@0;1&family=Newsreader:opsz,wght@6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --page-bg: #F4F1EA;
+      --footer-bg: #DCD5C5;
+      --footer-text: #1C1E2E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      background: var(--page-bg);
+      font-family: 'Hanken Grotesk', system-ui, sans-serif;
+      color: #1b2a41;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      overflow-y: auto
+    }
+
+    .page-shell {
+      flex: 1
+    }
+
+    .sitemap-header {
+      text-align: center;
+      padding: 48px 32px 0
+    }
+
+    .scroll-container {
+      overflow-x: auto;
+      overflow-y: visible;
+      padding: 0 0 28px;
+      margin: 0 auto 16px;
+      scrollbar-gutter: stable both-edges
+    }
+
+    .scroll-container::-webkit-scrollbar {
+      height: 12px
+    }
+
+    .scroll-container::-webkit-scrollbar-track {
+      background: rgba(28, 30, 46, .12);
+      border-radius: 999px
+    }
+
+    .scroll-container::-webkit-scrollbar-thumb {
+      background: #1C1E2E;
+      border-radius: 999px
+    }
+
+    .scroll-container {
+      scrollbar-color: #1C1E2E rgba(28, 30, 46, .12);
+    }
+
+    .sitemap-header .tag {
+      font-family: 'Instrument Sans', system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #c79a52
+    }
+
+    .sitemap-header h1 {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-size: 42px;
+      letter-spacing: -.02em;
+      color: #1b2a41;
+      margin: 10px 0 0
+    }
+
+    .sitemap-header p {
+      font-family: 'Instrument Sans', system-ui, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      color: rgba(27, 42, 65, .55);
+      margin: 10px 0 0
+    }
+
+    .tree-wrap {
+      position: relative;
+      padding: 40px 160px 120px 160px;
+      width: fit-content;
+      margin: 0 auto
+    }
+
+    svg.connectors {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 0
+    }
+
+    /* ── Nodes ── */
+    .root {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 0;
+      position: relative;
+      z-index: 1
+    }
+
+    .root-box {
+      background: transparent;
+      color: #c79a52;
+      font-family: 'Newsreader', serif;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -.02em;
+      padding: 12px;
+      border-radius: 14px;
+      text-align: center;
+      line-height: 1.2;
+      box-shadow: 0 4px 16px rgba(27, 42, 65, .18)
+    }
+
+    .root-box img {
+      width: 100%;
+      max-width: 200px;
+    }
+
+    /* .root-box small {
+      display: block;
+      font-family: 'Hanken Grotesk', sans-serif;
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .45);
+      margin-top: 4px
+    } */
+
+    .branches {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+      margin-top: 56px
+    }
+
+    .branch {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 170px;
+      flex-shrink: 0;
+      padding: 0 10px
+    }
+
+    .branch-head {
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      border: 2.5px solid;
+      position: relative;
+      background: #fffdf9;
+      margin-left: 20px
+    }
+
+    .branch-body {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: 28px;
+      position: relative;
+      padding-left: 0
+    }
+
+    .main-stack {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-left: 20px
+    }
+
+    .page-node {
+      border: 1.8px solid;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 6px 0;
+      white-space: nowrap;
+      background: #fffdf9;
+      position: relative
+    }
+
+    .page-node.sub-page {
+      border-style: dashed
+    }
+
+    .section-leaf {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: rgba(27, 42, 65, .72);
+      padding: 3px 0;
+      margin: 2px 0;
+      white-space: nowrap;
+      position: relative;
+      padding-left: 18px
+    }
+
+    .section-leaf.sub-item {
+      margin-left: 18px;
+      font-size: 11px;
+      color: rgba(27, 42, 65, .64);
+      padding-left: 16px
+    }
+
+    .section-leaf::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 12px;
+      height: 1.5px
+    }
+
+    .section-leaf.sub-item::before {
+      width: 7px;
+      height: 7px;
+      top: 50%;
+      border-radius: 50%;
+      background: transparent;
+      border: 1.5px solid currentColor;
+      transform: translateY(-50%)
+    }
+
+    .sub-branch {
+      margin-top: 14px;
+      margin-left: 14px;
+      padding-left: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start
+    }
+
+    .external-note {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: rgba(27, 42, 65, .03);
+      border: 1.5px dashed rgba(27, 42, 65, .22);
+      border-radius: 8px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: rgba(27, 42, 65, .55);
+      max-width: 150px;
+      white-space: normal
+    }
+
+    .b2b-badge {
+      display: inline-block;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      background: #c79a52;
+      color: #fffdf9;
+      padding: 2px 6px;
+      border-radius: 10px;
+      margin-left: 6px;
+      vertical-align: middle
+    }
+
+    /* ── Vertical trunk line per branch ── */
+    .trunk {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1.5px
+    }
+
+    /* ── Color themes ── */
+    .c-red .branch-head {
+      border-color: #e06b5e;
+      color: #c0473a
+    }
+
+    .c-red .page-node {
+      border-color: #e06b5e;
+      color: #c0473a
+    }
+
+    .c-red .section-leaf::before {
+      background: #e06b5e
+    }
+
+    .c-red .trunk,
+    .c-red .sub-branch::before {
+      background: #e06b5e
+    }
+
+    .c-orange .branch-head {
+      border-color: #e8a04c;
+      color: #b87a24
+    }
+
+    .c-orange .page-node {
+      border-color: #e8a04c;
+      color: #b87a24
+    }
+
+    .c-orange .section-leaf::before {
+      background: #e8a04c
+    }
+
+    .c-orange .trunk,
+    .c-orange .sub-branch::before {
+      background: #e8a04c
+    }
+
+    .c-gold .branch-head {
+      border-color: #c79a52;
+      color: #9e7530
+    }
+
+    .c-gold .page-node {
+      border-color: #c79a52;
+      color: #9e7530
+    }
+
+    .c-gold .section-leaf::before {
+      background: #c79a52
+    }
+
+    .c-gold .trunk,
+    .c-gold .sub-branch::before {
+      background: #c79a52
+    }
+
+    .c-green .branch-head {
+      border-color: #5da87a;
+      color: #3d7a55
+    }
+
+    .c-green .page-node {
+      border-color: #5da87a;
+      color: #3d7a55
+    }
+
+    .c-green .section-leaf::before {
+      background: #5da87a
+    }
+
+    .c-green .trunk,
+    .c-green .sub-branch::before {
+      background: #5da87a
+    }
+
+    .c-teal .branch-head {
+      border-color: #4a9ea8;
+      color: #2e7a83
+    }
+
+    .c-teal .page-node {
+      border-color: #4a9ea8;
+      color: #2e7a83
+    }
+
+    .c-teal .section-leaf::before {
+      background: #4a9ea8
+    }
+
+    .c-teal .trunk,
+    .c-teal .sub-branch::before {
+      background: #4a9ea8
+    }
+
+    .c-blue .branch-head {
+      border-color: #5b82c7;
+      color: #3b5fa0
+    }
+
+    .c-blue .page-node {
+      border-color: #5b82c7;
+      color: #3b5fa0
+    }
+
+    .c-blue .section-leaf::before {
+      background: #5b82c7
+    }
+
+    .c-blue .trunk,
+    .c-blue .sub-branch::before {
+      background: #5b82c7
+    }
+
+    .c-navy .branch-head {
+      border-color: #1b2a41;
+      color: #1b2a41;
+      background: rgba(27, 42, 65, .06)
+    }
+
+    .c-navy .page-node {
+      border-color: #1b2a41;
+      color: #1b2a41
+    }
+
+    .c-navy .section-leaf::before {
+      background: #1b2a41
+    }
+
+    .c-navy .trunk,
+    .c-navy .sub-branch::before {
+      background: #1b2a41
+    }
+
+    .c-purple .branch-head {
+      border-color: #8b6fbf;
+      color: #6b4fa0
+    }
+
+    .c-purple .page-node {
+      border-color: #8b6fbf;
+      color: #6b4fa0
+    }
+
+    .c-purple .section-leaf::before {
+      background: #8b6fbf
+    }
+
+    .c-purple .trunk,
+    .c-purple .sub-branch::before {
+      background: #8b6fbf
+    }
+
+    .c-gray .branch-head {
+      border-color: #999;
+      color: #666
+    }
+
+    .c-gray .page-node {
+      border-color: #999;
+      color: #666
+    }
+
+    .c-gray .trunk,
+    .c-gray .sub-branch::before {
+      background: #999
+    }
+
+    .c-hamburger {
+      margin-left: 100px;
+    }
+
+    .c-hamburger .branch-head {
+      border-color: #1b2a41;
+      color: #fff;
+      background: #1b2a41
+    }
+
+    .c-hamburger .trunk,
+    .c-hamburger .sub-branch::before {
+      background: #1b2a41
+    }
+
+    /* ── Legend ── */
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin: 32px 0 0;
+      font-family: 'Instrument Sans', system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: rgba(27, 42, 65, .5)
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .legend-swatch {
+      width: 28px;
+      height: 16px;
+      border-radius: 5px;
+      border: 2px solid
+    }
+
+    .legend-swatch.solid {
+      background: #fffdf9
+    }
+
+    .legend-swatch.dashed {
+      background: #fffdf9;
+      border-style: dashed
+    }
+
+    .legend-swatch.filled {
+      background: #1b2a41;
+      border-color: #1b2a41
+    }
+
+    .site-footer {
+      width: 100%;
+      background: var(--footer-bg);
+      padding: 64px 24px 40px;
+      margin-top: 40px
+    }
+
+    .site-footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      text-align: center
+    }
+
+    .site-footer-logo {
+      width: 120px;
+      height: auto;
+      display: block
+    }
+
+    .site-footer-copy {
+      font-family: 'Instrument Sans', system-ui, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0;
+      color: var(--footer-text)
+    }
+
+    /* ── Cassel additions ── */
+    .root-box img { max-width: 280px }
+
+    .main-stack > .page-node ~ .page-node { margin-top: 26px }
+
+    .page-node.template { border-style: dashed }
+
+    .count-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      background: currentColor;
+      padding: 2px 6px;
+      border-radius: 10px;
+      margin-left: 6px;
+      vertical-align: middle
+    }
+
+    .count-badge span { color: #fffdf9 }
+
+    .applies-to {
+      margin: 6px 0 2px 18px;
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: rgba(27, 42, 65, .5);
+      max-width: 210px;
+      white-space: normal
+    }
+
+    .applies-to b {
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-size: 9px;
+      display: block;
+      color: rgba(27, 42, 65, .62)
+    }
+
+    .c-gray .section-leaf::before { background: #999 }
+
+    .c-hamburger .page-node { border-color: #1b2a41; color: #1b2a41 }
+
+    .c-hamburger .section-leaf::before { background: #1b2a41 }
+
+    .external-note { max-width: 210px }
+
+    .section-leaf.sub-item::before { background: transparent !important }
+
+    .legend-swatch.badge {
+      width: 22px;
+      height: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #5b82c7
+    }
+
+    .menu-note {
+      margin: 0 0 10px 0;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(27, 42, 65, .45)
+    }
+
+    .see-also {
+      margin: 6px 0 2px 0;
+      font-size: 11px;
+      font-style: italic;
+      color: rgba(27, 42, 65, .55);
+      white-space: nowrap
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-shell">
+
+  <div class="sitemap-header">
+    <div class="tag">Information Architecture</div>
+    <h1>Visual Sitemap</h1>
+    <p>Cassel Salpeter &amp; Co. — current site (casselsalpeter.com)</p>
+    <div class="legend">
+      <span class="legend-item"><span class="legend-swatch solid" style="border-color:#5b82c7"></span>Page</span>
+      <span class="legend-item"><span class="legend-swatch dashed" style="border-color:#5b82c7"></span>Shared template / instances</span>
+      <span class="legend-item"><span class="legend-swatch badge"></span>Pages using template</span>
+      <span class="legend-item"><span class="legend-swatch filled"></span>Root</span>
+    </div>
+  </div>
+
+  <div class="scroll-container" id="scrollContainer">
+    <div class="tree-wrap" id="treeWrap">
+      <svg class="connectors" id="connectorsSvg"></svg>
+
+      <!-- Root -->
+      <div class="root" id="root">
+        <div class="root-box"><img src="./images/cs-logo.png" alt="Cassel Salpeter &amp; Co. Logo"></div>
+      </div>
+
+      <!-- Branches -->
+      <div class="branches" id="branches">
+
+        <!-- 1 · Home -->
+        <div class="branch c-red" data-branch>
+          <div class="branch-head" data-head>Home</div>
+          <div class="branch-body">
+            <div class="main-stack">
+              <div class="trunk"></div>
+              <div class="page-node">Homepage</div>
+              <div class="section-leaf">Hero: “We Deal in Results.” + Put Us to the Test</div>
+              <div class="section-leaf">Firm statement + Experienced / Informed / Connected</div>
+              <div class="section-leaf">Client Successes (testimonial slider)</div>
+              <div class="section-leaf">Spotlight: Featured Transaction, Aviation &amp; Florida Sponsor Reports, Industry Spotlight: Healthcare</div>
+              <div class="section-leaf">The Latest (tabs: All / Firm Announcements / In the News)</div>
+              <div class="section-leaf">Areas of Expertise (6 services)</div>
+              <div class="section-leaf">Connect With Us: Request a Consultation</div>
+              <div class="section-leaf">Share bar + FINRA BrokerCheck note</div>
+              <div class="section-leaf">Footer</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 · Overview -->
+        <div class="branch c-gold" data-branch>
+          <div class="branch-head" data-head>Overview</div>
+          <div class="branch-body">
+            <div class="main-stack">
+              <div class="trunk"></div>
+              <div class="menu-note">Menu label · no page</div>
+              <div class="page-node">Team</div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Team title + intro</div>
+              <div class="section-leaf">Team grid (photo cards → bios)</div>
+              <div class="section-leaf">Office staff</div>
+              <div class="section-leaf">Request a Consultation CTA</div>
+              <div class="section-leaf">Share bar + FINRA BrokerCheck note</div>
+              <div class="page-node template">Team Bio<span class="count-badge"><span>×15</span></span></div>
+              <div class="section-leaf">Title bar + breadcrumb</div>
+              <div class="section-leaf">Name + title</div>
+              <div class="section-leaf">Tabs: Bio / Contact (copy, photo, quote)</div>
+              <div class="section-leaf">FINRA BrokerCheck note</div>
+              <div class="applies-to"><b>Same layout</b>One page per team member, linked from the Team grid</div>
+              <div class="page-node">Industries</div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Generalists intro</div>
+              <div class="section-leaf">With extensive experience in: 5 industry cards</div>
+              <div class="section-leaf">Request a Consultation CTA</div>
+              <div class="section-leaf">Share bar</div>
+              <div class="page-node template">Industry Detail<span class="count-badge"><span>×5</span></span></div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Industry title + intro</div>
+              <div class="section-leaf">Sectors served</div>
+              <div class="section-leaf">Representative Transactions grid</div>
+              <div class="section-leaf">Request a Consultation CTA</div>
+              <div class="section-leaf">Share bar</div>
+              <div class="section-leaf">Sidebar (section menu + In the News)</div>
+              <div class="sub-branch">
+                <div class="page-node sub-page">Aerospace and Defense</div>
+                <div class="page-node sub-page">Consumer Products and Services</div>
+                <div class="page-node sub-page">Financial Services</div>
+                <div class="page-node sub-page">Healthcare</div>
+                <div class="page-node sub-page">Technology</div>
+              </div>
+              <div class="page-node">Community Involvement</div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Community Involvement title</div>
+              <div class="section-leaf">Photo gallery</div>
+              <div class="section-leaf">Request a Consultation CTA</div>
+              <div class="section-leaf">Share bar</div>
+              <div class="section-leaf">Sidebar (section menu + In the News)</div>
+              <div class="page-node">Careers</div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Careers title + copy + email</div>
+              <div class="section-leaf">Request a Consultation CTA</div>
+              <div class="section-leaf">Share bar</div>
+              <div class="section-leaf">Sidebar (section menu + In the News)</div>
+              <div class="page-node">About Us</div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Firm Overview + team photo</div>
+              <div class="section-leaf">Firm’s News slider</div>
+              <div class="section-leaf">Services grid (6)</div>
+              <div class="section-leaf">Request a Consultation CTA</div>
+              <div class="section-leaf">Share bar</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 · Services -->
+        <div class="branch c-orange" data-branch>
+          <div class="branch-head" data-head>Services</div>
+          <div class="branch-body">
+            <div class="main-stack">
+              <div class="trunk"></div>
+              <div class="menu-note">Menu label · no page</div>
+              <div class="page-node template">Service Detail<span class="count-badge"><span>×6</span></span></div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Service title + intro</div>
+              <div class="section-leaf">Areas of expertise</div>
+              <div class="section-leaf">Body copy</div>
+              <div class="section-leaf">Representative Transactions grid (paginated)</div>
+              <div class="section-leaf">Request a Consultation CTA</div>
+              <div class="section-leaf">Share bar</div>
+              <div class="section-leaf">Sidebar (section menu + In the News)</div>
+              <div class="sub-branch">
+                <div class="page-node sub-page">Mergers &amp; Acquisitions</div>
+                <div class="page-node sub-page">Capital Raising</div>
+                <div class="page-node sub-page">Fairness &amp; Solvency</div>
+                <div class="page-node sub-page">Advisory Services</div>
+                <div class="page-node sub-page">Valuations</div>
+                <div class="page-node sub-page">Restructurings</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 · Transactions -->
+        <div class="branch c-teal" data-branch>
+          <div class="branch-head" data-head>Transactions</div>
+          <div class="branch-body">
+            <div class="main-stack">
+              <div class="trunk"></div>
+              <div class="menu-note">Menu label · no page</div>
+              <div class="page-node">Transactions</div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Filter by service</div>
+              <div class="section-leaf">Tombstone grid (no links)</div>
+              <div class="page-node">Case Studies</div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Case Studies title + intro</div>
+              <div class="section-leaf">Filter by service</div>
+              <div class="section-leaf">Logo grid → case study</div>
+              <div class="page-node template">Case Study<span class="count-badge"><span>×21</span></span></div>
+              <div class="section-leaf">Title bar + breadcrumb</div>
+              <div class="section-leaf">Client logo + name</div>
+              <div class="section-leaf">Background / Cassel Salpeter / Challenges / Outcome</div>
+              <div class="section-leaf">Tombstone image</div>
+              <div class="section-leaf">Share bar</div>
+              <div class="section-leaf">Sidebar (In the News)</div>
+              <div class="applies-to"><b>Same layout</b>One page per case study (/casestudy/…)</div>
+              <div class="page-node">Industries</div>
+              <div class="see-also">Same page as Overview › Industries</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 · Knowledge -->
+        <div class="branch c-blue" data-branch>
+          <div class="branch-head" data-head>Knowledge</div>
+          <div class="branch-body">
+            <div class="main-stack">
+              <div class="trunk"></div>
+              <div class="menu-note">Menu label · no page</div>
+              <div class="page-node template">Deal Reports<span class="count-badge"><span>×4</span></span></div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Reports by year (PDF links)</div>
+              <div class="section-leaf">Sidebar (section menu + In the News)</div>
+              <div class="sub-branch">
+                <div class="page-node sub-page">Florida Sponsor Reports</div>
+                <div class="page-node sub-page">Aviation Deal Reports</div>
+                <div class="page-node sub-page">Healthcare Deal Reports</div>
+                <div class="page-node sub-page">Tech Deal Reports</div>
+              </div>
+              <div class="page-node">Whitepapers</div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">2 whitepapers (PDF links)</div>
+              <div class="page-node">Resources</div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Link directory (accordion)</div>
+              <div class="section-leaf">Sidebar (section menu + In the News)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 · News -->
+        <div class="branch c-purple" data-branch>
+          <div class="branch-head" data-head>News</div>
+          <div class="branch-body">
+            <div class="main-stack">
+              <div class="trunk"></div>
+              <div class="menu-note">Menu label · no page</div>
+              <div class="page-node">In the News</div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Article list (logo, date, excerpt, Read more)</div>
+              <div class="section-leaf">Sidebar (section menu + In the News)</div>
+              <div class="page-node">Announcements</div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Announcement list (image, date, excerpt, Read more)</div>
+              <div class="section-leaf">Sidebar (section menu + In the News)</div>
+              <div class="page-node template">News Article<span class="count-badge"><span>×451</span></span></div>
+              <div class="section-leaf">Title bar + breadcrumb</div>
+              <div class="section-leaf">Image</div>
+              <div class="section-leaf">Title</div>
+              <div class="section-leaf">Body copy (byline / date)</div>
+              <div class="section-leaf">Share bar</div>
+              <div class="section-leaf">Sidebar (In the News)</div>
+              <div class="applies-to"><b>Same layout</b>369 in In the News + 82 in Announcements</div>
+              <div class="page-node">Media Room</div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Media Contacts</div>
+              <div class="section-leaf">Media Kit downloads</div>
+              <div class="section-leaf">Sidebar (section menu + In the News)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 · Contact -->
+        <div class="branch c-navy" data-branch>
+          <div class="branch-head" data-head>Contact</div>
+          <div class="branch-body">
+            <div class="main-stack">
+              <div class="trunk"></div>
+              <div class="menu-note">Menu label · no page</div>
+              <div class="page-node">Contact</div>
+              <div class="section-leaf">Contact title + address / phone</div>
+              <div class="section-leaf">Google Map</div>
+              <div class="section-leaf">Contact form</div>
+              <div class="page-node">Disclosures and Privacy Policy</div>
+              <div class="section-leaf">Legal copy</div>
+              <div class="section-leaf">Sidebar (section menu + In the News)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 · Global -->
+        <div class="branch c-hamburger" data-branch>
+          <div class="branch-head" data-head>Global</div>
+          <div class="branch-body">
+            <div class="main-stack">
+              <div class="trunk"></div>
+              <div class="page-node">Header / Navbar</div>
+              <div class="section-leaf">Logo (Cassel Salpeter &amp; Co. · 15+ Years)</div>
+              <div class="section-leaf">Overview ▾</div>
+              <div class="section-leaf sub-item">Team</div>
+              <div class="section-leaf sub-item">Industries</div>
+              <div class="section-leaf sub-item">Community Involvement</div>
+              <div class="section-leaf sub-item">Careers</div>
+              <div class="section-leaf sub-item">About Us</div>
+              <div class="section-leaf">Services ▾</div>
+              <div class="section-leaf sub-item">Mergers &amp; Acquisitions</div>
+              <div class="section-leaf sub-item">Capital Raising</div>
+              <div class="section-leaf sub-item">Fairness &amp; Solvency</div>
+              <div class="section-leaf sub-item">Advisory Services</div>
+              <div class="section-leaf sub-item">Valuations</div>
+              <div class="section-leaf sub-item">Restructurings</div>
+              <div class="section-leaf">Transactions ▾</div>
+              <div class="section-leaf sub-item">Transactions</div>
+              <div class="section-leaf sub-item">Case Studies</div>
+              <div class="section-leaf sub-item">Industries</div>
+              <div class="section-leaf">Knowledge ▾</div>
+              <div class="section-leaf sub-item">Florida Sponsor Reports</div>
+              <div class="section-leaf sub-item">Aviation Deal Reports</div>
+              <div class="section-leaf sub-item">Healthcare Deal Reports</div>
+              <div class="section-leaf sub-item">Tech Deal Reports</div>
+              <div class="section-leaf sub-item">Whitepapers</div>
+              <div class="section-leaf sub-item">Resources</div>
+              <div class="section-leaf">News ▾</div>
+              <div class="section-leaf sub-item">In the News</div>
+              <div class="section-leaf sub-item">Announcements</div>
+              <div class="section-leaf sub-item">Media Room</div>
+              <div class="section-leaf">Contact ▾</div>
+              <div class="section-leaf sub-item">Contact</div>
+              <div class="section-leaf sub-item">Disclosures and Privacy Policy</div>
+              <div class="section-leaf">Search icon</div>
+              <div class="page-node">Footer</div>
+              <div class="section-leaf">Col 1: Logo + firm tagline</div>
+              <div class="section-leaf">Col 2: Quick Links</div>
+              <div class="section-leaf sub-item">Team</div>
+              <div class="section-leaf sub-item">About</div>
+              <div class="section-leaf sub-item">Services</div>
+              <div class="section-leaf sub-item">Industries</div>
+              <div class="section-leaf sub-item">News</div>
+              <div class="section-leaf sub-item">Contact</div>
+              <div class="section-leaf">Col 3: Get In Touch</div>
+              <div class="section-leaf sub-item">Address: 3250 Mary Street, Suite 410, Miami</div>
+              <div class="section-leaf sub-item">Phone: (305) 438-7700</div>
+              <div class="section-leaf">Col 4: Stay Informed</div>
+              <div class="section-leaf sub-item">Newsletter copy</div>
+              <div class="section-leaf sub-item">Subscribe Now link</div>
+              <div class="section-leaf">Socket (bottom bar)</div>
+              <div class="section-leaf sub-item">© Copyright · Roar Media credit · Member SIPC &amp; FINRA</div>
+              <div class="section-leaf sub-item">Disclosures and Privacy Policy</div>
+              <div class="section-leaf sub-item">Careers</div>
+              <div class="section-leaf sub-item">Sitemap</div>
+              <div class="section-leaf sub-item">Contact</div>
+              <div class="section-leaf sub-item">LinkedIn icon</div>
+              <div class="section-leaf">Back-to-top button</div>
+              <div class="menu-note" style="margin-top:22px">Pages linked outside the navbar</div>
+              <div class="page-node">Services</div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Services title + intro</div>
+              <div class="section-leaf">Services grid (6)</div>
+              <div class="section-leaf">Request a Consultation CTA</div>
+              <div class="section-leaf">Share bar</div>
+              <div class="see-also">Linked from footer Quick Links</div>
+              <div class="page-node">Contact Form</div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Contact form</div>
+              <div class="section-leaf">Sidebar (section menu + In the News)</div>
+              <div class="see-also">Linked from every Request a Consultation CTA</div>
+              <div class="page-node">Sitemap</div>
+              <div class="section-leaf">Title bar + breadcrumb</div>
+              <div class="section-leaf">Pages + posts by category (link list)</div>
+              <div class="section-leaf">Sidebar (In the News)</div>
+              <div class="see-also">Linked from the footer socket</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const svg = document.getElementById('connectorsSvg');
+      const wrap = document.getElementById('treeWrap');
+
+      function drawLines() {
+        const wrapRect = wrap.getBoundingClientRect();
+        svg.setAttribute('width', wrap.scrollWidth);
+        svg.setAttribute('height', wrap.scrollHeight);
+        svg.innerHTML = '';
+
+        const rootBox = document.querySelector('.root-box');
+        const heads = document.querySelectorAll('[data-head]');
+        const rr = rootBox.getBoundingClientRect();
+        const rootCx = rr.left + rr.width / 2 - wrapRect.left;
+        const rootBy = rr.bottom - wrapRect.top;
+
+        if (heads.length === 0) return;
+
+        const firstHead = heads[0].getBoundingClientRect();
+        const lastHead = heads[heads.length - 1].getBoundingClientRect();
+        const headTopY = firstHead.top - wrapRect.top;
+        const midY = rootBy + (headTopY - rootBy) / 2;
+
+        // Root vertical down
+        addLine(svg, rootCx, rootBy, rootCx, midY, '#1b2a41', 2);
+
+        // Horizontal rail
+        const firstCx = firstHead.left + firstHead.width / 2 - wrapRect.left;
+        const lastCx = lastHead.left + lastHead.width / 2 - wrapRect.left;
+        addLine(svg, firstCx, midY, lastCx, midY, '#1b2a41', 2);
+
+        // Drop lines to each branch head
+        heads.forEach(head => {
+          const hr = head.getBoundingClientRect();
+          const hCx = hr.left + hr.width / 2 - wrapRect.left;
+          const hTop = hr.top - wrapRect.top;
+          addLine(svg, hCx, midY, hCx, hTop, getBranchColor(head), 1.8);
+        });
+      }
+
+      function getBranchColor(head) {
+        const branch = head.closest('.branch');
+        if (!branch) return '#1b2a41';
+        const cls = branch.className;
+        if (cls.includes('c-red')) return '#e06b5e';
+        if (cls.includes('c-orange')) return '#e8a04c';
+        if (cls.includes('c-green')) return '#5da87a';
+        if (cls.includes('c-teal')) return '#4a9ea8';
+        if (cls.includes('c-purple')) return '#8b6fbf';
+        if (cls.includes('c-gray')) return '#999';
+        if (cls.includes('c-hamburger')) return '#1b2a41';
+        if (cls.includes('c-gold')) return '#c79a52';
+        if (cls.includes('c-blue')) return '#5b82c7';
+        if (cls.includes('c-navy')) return '#1b2a41';
+        return '#1b2a41';
+      }
+
+      function addLine(parent, x1, y1, x2, y2, color, width) {
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', x1);
+        line.setAttribute('y1', y1);
+        line.setAttribute('x2', x2);
+        line.setAttribute('y2', y2);
+        line.setAttribute('stroke', color);
+        line.setAttribute('stroke-width', width);
+        line.setAttribute('stroke-linecap', 'round');
+        parent.appendChild(line);
+      }
+
+      function centerScroll() {
+        const container = document.getElementById('scrollContainer');
+        const content = document.getElementById('treeWrap');
+        const overflow = content.scrollWidth - container.clientWidth;
+        if (overflow > 0) container.scrollLeft = overflow / 2;
+      }
+
+      requestAnimationFrame(() => { drawLines(); centerScroll(); });
+      window.addEventListener('resize', () => { drawLines(); centerScroll(); });
+      document.fonts.ready.then(() => { drawLines(); centerScroll(); });
+    })();
+  </script>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <img class="site-footer-logo" src="./images/rm-logo.svg" alt="Roar Media Logo">
+      <p class="site-footer-copy">2026 ROAR MEDIA · ALL RIGHTS RESERVED</p>
+    </div>
+  </footer>
+
+  <a href="index.html" class="back-btn">← Hub</a>
+  <style>
+    .back-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 20px;
+      z-index: 999;
+      text-decoration: none;
+      font-family: 'Hanken Grotesk', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      background: #1b2a41;
+      padding: 8px 16px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(27, 42, 65, .25);
+      transition: background .15s
+    }
+
+    .back-btn:hover {
+      background: #c79a52
+    }
+  </style>
+</body>
+
+</html>
