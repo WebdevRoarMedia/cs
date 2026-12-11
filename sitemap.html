@@ -618,6 +618,9 @@
       color: rgba(27, 42, 65, .45)
     }
 
+    .page-node.tbd { border-style: dotted; opacity: .7 }
+    .legend-swatch.tbd { border: 1.8px dotted; opacity: .7 }
+
     .see-also {
       margin: 6px 0 2px 0;
       font-size: 11px;
@@ -634,12 +637,13 @@
   <div class="sitemap-header">
     <div class="tag">Information Architecture</div>
     <h1>Visual Sitemap</h1>
-    <p>Cassel Salpeter &amp; Co. — current site (casselsalpeter.com)</p>
+    <p>Cassel Salpeter &amp; Co. — proposed site structure (Dec 8, 2026)</p>
     <div class="legend">
       <span class="legend-item"><span class="legend-swatch solid" style="border-color:#5b82c7"></span>Page</span>
       <span class="legend-item"><span class="legend-swatch dashed" style="border-color:#5b82c7"></span>Shared template / instances</span>
       <span class="legend-item"><span class="legend-swatch badge"></span>Pages using template</span>
       <span class="legend-item"><span class="legend-swatch filled"></span>Root</span>
+      <span class="legend-item"><span class="legend-swatch tbd" style="border-color:#c79a52"></span>To be defined</span>
     </div>
   </div>
 
@@ -665,177 +669,189 @@
               <div class="section-leaf">Hero: “We Deal in Results.” + Put Us to the Test</div>
               <div class="section-leaf">Firm statement + Experienced / Informed / Connected</div>
               <div class="section-leaf">Client Successes (testimonial slider)</div>
-              <div class="section-leaf">Spotlight: Featured Transaction, Aviation &amp; Florida Sponsor Reports, Industry Spotlight: Healthcare</div>
-              <div class="section-leaf">The Latest (tabs: All / Firm Announcements / In the News)</div>
+              <div class="section-leaf">Spotlight: Featured Transaction, Reports, Industry Spotlight</div>
+              <div class="section-leaf">The Latest (from Insights)</div>
               <div class="section-leaf">Areas of Expertise (6 services)</div>
               <div class="section-leaf">Connect With Us: Request a Consultation</div>
               <div class="section-leaf">Share bar + FINRA BrokerCheck note</div>
               <div class="section-leaf">Footer</div>
+              <div class="see-also">Every nav item clicks straight to its landing page</div>
             </div>
           </div>
         </div>
 
-        <!-- 2 · Team -->
+        <!-- 2 · Our Firm -->
         <div class="branch c-gold" data-branch>
-          <div class="branch-head" data-head>Team</div>
+          <div class="branch-head" data-head>Our Firm</div>
           <div class="branch-body">
             <div class="main-stack">
               <div class="trunk"></div>
-              <div class="menu-note">Menu label · no page</div>
-              <div class="page-node">Team</div>
+              <div class="page-node">Overview</div>
               <div class="section-leaf">Hero banner</div>
-              <div class="section-leaf">Firm Overview</div>
+              <div class="section-leaf">Firm Overview + team photo</div>
+              <div class="section-leaf">Request a Consultation CTA</div>
+              <div class="section-leaf">Share bar</div>
+              <div class="see-also">Landing page for Our Firm</div>
+              <div class="page-node tbd">Subpage (TBD)</div>
+              <div class="page-node tbd">Subpage (TBD)</div>
+              <div class="see-also">Names and content to be defined</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 · Our Team -->
+        <div class="branch c-blue" data-branch>
+          <div class="branch-head" data-head>Our Team</div>
+          <div class="branch-body">
+            <div class="main-stack">
+              <div class="trunk"></div>
+              <div class="page-node">All Professionals</div>
+              <div class="section-leaf">Hero banner</div>
               <div class="section-leaf">Team title + intro</div>
-              <div class="section-leaf">Team grid (photo cards → bios)</div>
-              <div class="section-leaf">Office staff</div>
+              <div class="section-leaf">Team grid: photo cards → profiles (Pitchly)</div>
               <div class="section-leaf">Request a Consultation CTA</div>
               <div class="section-leaf">Share bar + FINRA BrokerCheck note</div>
-              <div class="page-node template">Team Bio<span class="count-badge"><span>×15</span></span></div>
+              <div class="see-also">Landing page for Our Team</div>
+              <div class="page-node template">Professional Profile<span class="count-badge"><span>×15</span></span></div>
               <div class="section-leaf">Title bar + breadcrumb</div>
-              <div class="section-leaf">Name + title</div>
-              <div class="section-leaf">Tabs: Bio / Contact (copy, photo, quote)</div>
+              <div class="section-leaf">Name, title, photo + bio (Pitchly)</div>
+              <div class="section-leaf">Contact info</div>
               <div class="section-leaf">FINRA BrokerCheck note</div>
-              <div class="applies-to"><b>Same layout</b>One page per team member, linked from the Team grid</div>
+              <div class="section-leaf">Tombstones (future phase)</div>
+              <div class="applies-to"><b>Same layout</b>One page per professional, linked from the Team grid</div>
             </div>
           </div>
         </div>
 
-        <!-- 3 · Industries -->
-        <div class="branch c-green" data-branch>
-          <div class="branch-head" data-head>Industries</div>
-          <div class="branch-body">
-            <div class="main-stack">
-              <div class="trunk"></div>
-              <div class="page-node">Industries</div>
-              <div class="section-leaf">Hero banner</div>
-              <div class="section-leaf">Generalists intro</div>
-              <div class="section-leaf">With extensive experience in: 6 industry cards</div>
-              <div class="section-leaf">Request a Consultation CTA</div>
-              <div class="section-leaf">Share bar</div>
-              <div class="page-node template">Industry Detail<span class="count-badge"><span>×6</span></span></div>
-              <div class="section-leaf">Hero banner</div>
-              <div class="section-leaf">Industry title + intro</div>
-              <div class="section-leaf">Sectors served</div>
-              <div class="section-leaf">Representative Transactions grid</div>
-              <div class="section-leaf">Deal Reports by year (PDF links: Aviation, Financial Services, Healthcare, Technology)</div>
-              <div class="section-leaf">Request a Consultation CTA</div>
-              <div class="section-leaf">Share bar</div>
-              <div class="section-leaf">Sidebar (section menu + In the News)</div>
-              <div class="sub-branch">
-                <div class="page-node sub-page">Aerospace and Defense</div>
-                <div class="page-node sub-page">Aviation<br>+ Aviation Deal Reports</div>
-                <div class="page-node sub-page">Consumer Products and Services</div>
-                <div class="page-node sub-page">Financial Services<br>+ Florida Sponsor Reports</div>
-                <div class="page-node sub-page">Healthcare<br>+ Healthcare Deal Reports</div>
-                <div class="page-node sub-page">Technology<br>+ Tech Deal Reports</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4 · Services -->
-        <div class="branch c-orange" data-branch>
-          <div class="branch-head" data-head>Services</div>
-          <div class="branch-body">
-            <div class="main-stack">
-              <div class="trunk"></div>
-              <div class="menu-note">Menu label · no page</div>
-              <div class="page-node template">Service Detail<span class="count-badge"><span>×6</span></span></div>
-              <div class="section-leaf">Hero banner</div>
-              <div class="section-leaf">Service title + intro</div>
-              <div class="section-leaf">Areas of expertise</div>
-              <div class="section-leaf">Body copy</div>
-              <div class="section-leaf">Representative Transactions grid (Pitchly)</div>
-              <div class="section-leaf">Request a Consultation CTA</div>
-              <div class="section-leaf">Share bar</div>
-              <div class="section-leaf">Sidebar (section menu + In the News)</div>
-              <div class="sub-branch">
-                <div class="page-node sub-page">Mergers &amp; Acquisitions</div>
-                <div class="page-node sub-page">Capital Raising</div>
-                <div class="page-node sub-page">Fairness &amp; Solvency</div>
-                <div class="page-node sub-page">Advisory Services</div>
-                <div class="page-node sub-page">Valuations</div>
-                <div class="page-node sub-page">Restructurings</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5 · Transactions -->
+        <!-- 4 · Experience -->
         <div class="branch c-teal" data-branch>
-          <div class="branch-head" data-head>Transactions</div>
+          <div class="branch-head" data-head>Experience</div>
           <div class="branch-body">
             <div class="main-stack">
               <div class="trunk"></div>
-              <div class="menu-note">Menu label · no page</div>
-              <div class="page-node">Transactions</div>
+              <div class="page-node">Experience</div>
               <div class="section-leaf">Hero banner</div>
-              <div class="section-leaf">Filter by service</div>
+              <div class="section-leaf">Featured Transactions (top of page)</div>
+              <div class="section-leaf">Filters: Industry + Service (level one)</div>
+              <div class="section-leaf sub-item">Sub-industry click-through (optional)</div>
               <div class="section-leaf">Tombstone grid (Pitchly)</div>
-              <div class="page-node">Case Studies</div>
-              <div class="section-leaf">Hero banner</div>
-              <div class="section-leaf">Case Studies title + intro</div>
-              <div class="section-leaf">Filter by service</div>
-              <div class="section-leaf">Logo grid → case study</div>
+              <div class="section-leaf sub-item">Each tombstone → case study and/or announcement</div>
+              <div class="section-leaf">Case Studies call-out (optional)</div>
+              <div class="see-also">Landing page for Experience</div>
               <div class="page-node template">Case Study<span class="count-badge"><span>×21</span></span></div>
               <div class="section-leaf">Title bar + breadcrumb</div>
               <div class="section-leaf">Client logo + name</div>
               <div class="section-leaf">Background / Cassel Salpeter / Challenges / Outcome</div>
               <div class="section-leaf">Tombstone image</div>
               <div class="section-leaf">Share bar</div>
-              <div class="section-leaf">Sidebar (In the News)</div>
-              <div class="applies-to"><b>Same layout</b>One page per case study (/casestudy/…)</div>
+              <div class="applies-to"><b>Same layout</b>Reached from tombstones. No Case Studies listing page (pending decision). CS to add case studies to Pitchly.</div>
             </div>
           </div>
         </div>
 
-        <!-- 6 · News -->
-        <div class="branch c-purple" data-branch>
-          <div class="branch-head" data-head>News</div>
+        <!-- 5 · Services -->
+        <div class="branch c-orange" data-branch>
+          <div class="branch-head" data-head>Services</div>
           <div class="branch-body">
             <div class="main-stack">
               <div class="trunk"></div>
-              <div class="menu-note">Menu label · no page</div>
-              <div class="page-node">News &amp; Announcements</div>
+              <div class="page-node">Services Overview</div>
               <div class="section-leaf">Hero banner</div>
-              <div class="section-leaf">Combined list: In the News + Announcements (logo/image, date, excerpt, Read more)</div>
-              <div class="section-leaf">Sidebar (section menu + In the News)</div>
-              <div class="page-node template">News &amp; Announcements Pages<span class="count-badge"><span>×451</span></span></div>
+              <div class="section-leaf">Services title + intro</div>
+              <div class="section-leaf">Services grid (6)</div>
+              <div class="section-leaf">Request a Consultation CTA</div>
+              <div class="see-also">Landing page for Services</div>
+              <div class="page-node template">Service Detail<span class="count-badge"><span>×6</span></span></div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Service title + intro</div>
+              <div class="section-leaf">Areas of expertise</div>
+              <div class="section-leaf">Body copy</div>
+              <div class="section-leaf">Relevant tombstones (Pitchly)</div>
+              <div class="section-leaf">Request a Consultation CTA</div>
+              <div class="section-leaf">Share bar</div>
+              <div class="sub-branch">
+                <div class="page-node sub-page">Mergers &amp; Acquisitions</div>
+                <div class="page-node sub-page">Restructuring &amp; Special Situations</div>
+                <div class="page-node sub-page">Financial Advisory</div>
+                <div class="page-node sub-page">Fairness &amp; Solvency Opinions</div>
+                <div class="page-node sub-page">Valuations</div>
+                <div class="page-node sub-page">Capital Raising</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 · Industries -->
+        <div class="branch c-green" data-branch>
+          <div class="branch-head" data-head>Industries</div>
+          <div class="branch-body">
+            <div class="main-stack">
+              <div class="trunk"></div>
+              <div class="page-node">Industry Overview</div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Intro</div>
+              <div class="section-leaf">Industry cards (6)</div>
+              <div class="section-leaf">Request a Consultation CTA</div>
+              <div class="see-also">Landing page for Industries</div>
+              <div class="page-node template">Industry Detail<span class="count-badge"><span>×6</span></span></div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Industry title + intro</div>
+              <div class="section-leaf">Sectors served</div>
+              <div class="section-leaf">Relevant tombstones (Pitchly)</div>
+              <div class="section-leaf">Latest 2–3 reports (from Insights)</div>
+              <div class="section-leaf">Request a Consultation CTA</div>
+              <div class="section-leaf">Share bar</div>
+              <div class="sub-branch">
+                <div class="page-node sub-page">Aviation</div>
+                <div class="page-node sub-page">B2B</div>
+                <div class="page-node sub-page">B2C</div>
+                <div class="page-node sub-page">Financial</div>
+                <div class="page-node sub-page">Healthcare</div>
+                <div class="page-node sub-page">Technology</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 · Insights -->
+        <div class="branch c-purple" data-branch>
+          <div class="branch-head" data-head>Insights</div>
+          <div class="branch-body">
+            <div class="main-stack">
+              <div class="trunk"></div>
+              <div class="page-node">Insights</div>
+              <div class="section-leaf">Hero banner</div>
+              <div class="section-leaf">Filter: All / Reports / Announcements / Media Coverage</div>
+              <div class="section-leaf">Combined list, full archive through the filter</div>
+              <div class="section-leaf sub-item">Reports: PDF links, no individual report page</div>
+              <div class="see-also">Landing page for Insights</div>
+              <div class="page-node template">Article<span class="count-badge"><span>×451</span></span></div>
               <div class="section-leaf">Title bar + breadcrumb</div>
               <div class="section-leaf">Image</div>
               <div class="section-leaf">Title</div>
               <div class="section-leaf">Body copy (byline / date)</div>
               <div class="section-leaf">Share bar</div>
-              <div class="section-leaf">Sidebar (In the News)</div>
-              <div class="applies-to"><b>Same layout</b>451 articles (369 from In the News + 82 from Announcements)</div>
-              <div class="page-node">Media Room</div>
-              <div class="section-leaf">Hero banner</div>
-              <div class="section-leaf">Media Contacts</div>
-              <div class="section-leaf">Media Kit downloads</div>
-              <div class="section-leaf">Sidebar (section menu + In the News)</div>
+              <div class="applies-to"><b>Same layout</b>Announcements + Media Coverage (369 + 82 today)</div>
             </div>
           </div>
         </div>
 
-        <!-- 7 · Contact -->
+        <!-- 8 · Contact Us -->
         <div class="branch c-navy" data-branch>
-          <div class="branch-head" data-head>Contact</div>
+          <div class="branch-head" data-head>Contact Us</div>
           <div class="branch-body">
             <div class="main-stack">
               <div class="trunk"></div>
-              <div class="menu-note">Menu label · no page</div>
-              <div class="page-node">Contact</div>
-              <div class="section-leaf">Contact title + address / phone</div>
+              <div class="page-node">Contact Us</div>
+              <div class="section-leaf">Address / phone</div>
               <div class="section-leaf">Google Map</div>
               <div class="section-leaf">Contact form</div>
-              <div class="page-node">Disclosures and Privacy Policy</div>
-              <div class="section-leaf">Legal copy</div>
-              <div class="section-leaf">Sidebar (section menu + In the News)</div>
+              <div class="see-also">One page. Every Request a Consultation CTA links here.</div>
             </div>
           </div>
         </div>
 
-        <!-- 8 · Global -->
+        <!-- 9 · Global -->
         <div class="branch c-hamburger" data-branch>
           <div class="branch-head" data-head>Global</div>
           <div class="branch-body">
@@ -843,41 +859,33 @@
               <div class="trunk"></div>
               <div class="page-node">Header / Navbar</div>
               <div class="section-leaf">Logo (Cassel Salpeter &amp; Co. · 15+ Years)</div>
-              <div class="section-leaf">Team ▾</div>
-              <div class="section-leaf sub-item">Team</div>
-              <div class="section-leaf">Industries ▾</div>
-              <div class="section-leaf sub-item">Aerospace and Defense</div>
-              <div class="section-leaf sub-item">Aviation</div>
-              <div class="section-leaf sub-item">Consumer Products and Services</div>
-              <div class="section-leaf sub-item">Financial Services</div>
-              <div class="section-leaf sub-item">Healthcare</div>
-              <div class="section-leaf sub-item">Technology</div>
+              <div class="section-leaf">Our Firm ▾</div>
+              <div class="section-leaf sub-item">Overview</div>
+              <div class="section-leaf sub-item">Subpage (TBD)</div>
+              <div class="section-leaf sub-item">Subpage (TBD)</div>
+              <div class="section-leaf">Our Team</div>
+              <div class="section-leaf">Experience</div>
               <div class="section-leaf">Services ▾</div>
               <div class="section-leaf sub-item">Mergers &amp; Acquisitions</div>
-              <div class="section-leaf sub-item">Capital Raising</div>
-              <div class="section-leaf sub-item">Fairness &amp; Solvency</div>
-              <div class="section-leaf sub-item">Advisory Services</div>
+              <div class="section-leaf sub-item">Restructuring &amp; Special Situations</div>
+              <div class="section-leaf sub-item">Financial Advisory</div>
+              <div class="section-leaf sub-item">Fairness &amp; Solvency Opinions</div>
               <div class="section-leaf sub-item">Valuations</div>
-              <div class="section-leaf sub-item">Restructurings</div>
-              <div class="section-leaf">Transactions ▾</div>
-              <div class="section-leaf sub-item">Transactions</div>
-              <div class="section-leaf sub-item">Case Studies</div>
-              <div class="section-leaf">News ▾</div>
-              <div class="section-leaf sub-item">News &amp; Announcements</div>
-              <div class="section-leaf sub-item">Media Room</div>
-              <div class="section-leaf">Contact ▾</div>
-              <div class="section-leaf sub-item">Contact</div>
-              <div class="section-leaf sub-item">Disclosures and Privacy Policy</div>
+              <div class="section-leaf sub-item">Capital Raising</div>
+              <div class="section-leaf">Industries ▾</div>
+              <div class="section-leaf sub-item">Aviation</div>
+              <div class="section-leaf sub-item">B2B</div>
+              <div class="section-leaf sub-item">B2C</div>
+              <div class="section-leaf sub-item">Financial</div>
+              <div class="section-leaf sub-item">Healthcare</div>
+              <div class="section-leaf sub-item">Technology</div>
+              <div class="section-leaf">Insights</div>
+              <div class="section-leaf">Contact Us</div>
               <div class="section-leaf">Search icon</div>
+              <div class="see-also">Top-level items link to their landing page</div>
               <div class="page-node">Footer</div>
               <div class="section-leaf">Col 1: Logo + firm tagline</div>
-              <div class="section-leaf">Col 2: Quick Links</div>
-              <div class="section-leaf sub-item">Team</div>
-              <div class="section-leaf sub-item">About</div>
-              <div class="section-leaf sub-item">Services</div>
-              <div class="section-leaf sub-item">Industries</div>
-              <div class="section-leaf sub-item">News</div>
-              <div class="section-leaf sub-item">Contact</div>
+              <div class="section-leaf">Col 2: Quick Links (main nav)</div>
               <div class="section-leaf">Col 3: Get In Touch</div>
               <div class="section-leaf sub-item">Address: 3250 Mary Street, Suite 410, Miami</div>
               <div class="section-leaf sub-item">Phone: (305) 438-7700</div>
@@ -886,37 +894,17 @@
               <div class="section-leaf sub-item">Subscribe Now link</div>
               <div class="section-leaf">Socket (bottom bar)</div>
               <div class="section-leaf sub-item">© Copyright · Roar Media credit · Member SIPC &amp; FINRA</div>
-              <div class="section-leaf sub-item">Disclosures and Privacy Policy</div>
+              <div class="section-leaf sub-item">Disclaimer (Disclosures and Privacy Policy)</div>
               <div class="section-leaf sub-item">Careers</div>
-              <div class="section-leaf sub-item">Sitemap</div>
-              <div class="section-leaf sub-item">Contact</div>
               <div class="section-leaf sub-item">LinkedIn icon</div>
               <div class="section-leaf">Back-to-top button</div>
-              <div class="menu-note" style="margin-top:22px">Pages linked outside the navbar</div>
-              <div class="page-node">Services</div>
-              <div class="section-leaf">Hero banner</div>
-              <div class="section-leaf">Services title + intro</div>
-              <div class="section-leaf">Services grid (6)</div>
-              <div class="section-leaf">Request a Consultation CTA</div>
-              <div class="section-leaf">Share bar</div>
-              <div class="see-also">Linked from footer Quick Links</div>
-              <div class="page-node">Contact Form</div>
-              <div class="section-leaf">Hero banner</div>
-              <div class="section-leaf">Contact form</div>
-              <div class="section-leaf">Sidebar (section menu + In the News)</div>
-              <div class="see-also">Linked from every Request a Consultation CTA</div>
+              <div class="menu-note" style="margin-top:22px">Pages linked from the footer</div>
+              <div class="page-node">Disclosures and Privacy Policy</div>
+              <div class="section-leaf">Legal copy</div>
               <div class="page-node">Careers</div>
               <div class="section-leaf">Hero banner</div>
               <div class="section-leaf">Careers title + copy + email</div>
               <div class="section-leaf">Request a Consultation CTA</div>
-              <div class="section-leaf">Share bar</div>
-              <div class="section-leaf">Sidebar (section menu + In the News)</div>
-              <div class="see-also">Linked from the footer socket</div>
-              <div class="page-node">Sitemap</div>
-              <div class="section-leaf">Title bar + breadcrumb</div>
-              <div class="section-leaf">Pages + posts by category (link list)</div>
-              <div class="section-leaf">Sidebar (In the News)</div>
-              <div class="see-also">Linked from the footer socket</div>
             </div>
           </div>
         </div>
